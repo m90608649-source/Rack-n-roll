@@ -1,0 +1,50 @@
+{
+  "name": "CS.CO GAMES - Gaming Zone Manager",
+  "short_name": "CSCO Games",
+  "start_url": "./?source=pwa",
+  "display": "fullscreen",
+  "background_color": "#0f172a",
+  "theme_color": "#6366f1",
+  "description": "Complete gaming zone management system with real-time sync, billing, and analytics",
+  "lang": "en-IN",
+  "orientation": "any",
+  "scope": "./",
+  "id": "/csco-games-v2",
+  "categories": ["business", "utilities", "entertainment"],
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New Session",
+      "short_name": "Session",
+      "description": "Start gaming session",
+      "url": "./?action=new",
+      "icons": [{"src": "icon-192.png", "sizes": "192x192"}]
+    },
+    {
+      "name": "Quick Snack Sale",
+      "short_name": "Snacks",
+      "description": "Quick snack sale",
+      "url": "./?action=snacks",
+      "icons": [{"src": "icon-192.png", "sizes": "192x192"}]
+    }
+  ],
+  "launch_handler": {
+    "client_mode": "auto"
+  },
+  "display_override": ["fullscreen", "standalone"]
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CS.CO GAMES - Icon Generator</title>
+    <style>
+        body{
+            background:#0f172a;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:20px;
+            padding:40px;
+            font-family:'Segoe UI',Arial;
+            color:#fff;
+        }
+        h1{
+            background:linear-gradient(135deg,#6366f1,#a78bfa);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+        canvas{border-radius:20px;margin:10px}
+        button{
+            background:#6366f1;
+            color:#fff;
+            padding:12px 24px;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:16px;
+            margin:5px;
+            font-weight:600;
+        }
+        button:hover{background:#5558e6}
+        .container{
+            background:#1e293b;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+        }
+        label{display:block;margin:10px 0;color:#94a3b8}
+    </style>
+</head>
+<body>
+    <h1>CS.CO GAMES Icon Generator</h1>
+    
+    <div class="container">
+        <label>Icon 192x192</label>
+        <canvas id="canvas192" width="192" height="192"></canvas>
+        <br>
+        <button onclick="downloadIcon('icon-192.png', 192)">📥 Download 192x192</button>
+    </div>
+    
+    <div class="container">
+        <label>Icon 512x512</label>
+        <canvas id="canvas512" width="512" height="512"></canvas>
+        <br>
+        <button onclick="downloadIcon('icon-512.png', 512)">📥 Download 512x512</button>
+    </div>
+
+    <script>
+        function drawIcon(canvasId, size){
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#6366f1');
+            gradient.addColorStop(1, '#8b5cf6');
+            
+            // Rounded rect
+            ctx.fillStyle = gradient;
+            const radius = size * 0.2;
+            ctx.beginPath();
+            ctx.moveTo(radius, 0);
+            ctx.lineTo(size - radius, 0);
+            ctx.quadraticCurveTo(size, 0, size, radius);
+            ctx.lineTo(size, size - radius);
+            ctx.quadraticCurveTo(size, size, size - radius, size);
+            ctx.lineTo(radius, size);
+            ctx.quadraticCurveTo(0, size, 0, size - radius);
+            ctx.lineTo(0, radius);
+            ctx.quadraticCurveTo(0, 0, radius, 0);
+            ctx.closePath();
+            ctx.fill();
+            
+            // CS Text
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `bold ${size * 0.35}px 'Segoe UI', Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('CS', size/2, size/2 - size*0.05);
+            
+            // Game controller icon
+            ctx.font = `${size * 0.12}px Arial`;
+            ctx.fillText('🎮', size/2, size*0.72);
+        }
+        
+        function downloadIcon(filename, size){
+            const canvasId = size === 192 ? 'canvas192' : 'canvas512';
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+        
+        // Generate icons
+        drawIcon('canvas192', 192);
+        drawIcon('canvas512', 512);
+    </script>
+</body>
+</html>
